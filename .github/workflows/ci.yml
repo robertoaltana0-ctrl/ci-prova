@@ -1,0 +1,11 @@
+name: CI
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test della pagina
+        run: grep -q "Ciao" index.html
+      - name: Build immagine
+        run: docker build -t sito:ci .
